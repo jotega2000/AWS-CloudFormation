@@ -1,20 +1,16 @@
-&#x20;**AWS CloudFormation Projects**
+&#x20;**AWS CloudFormation – S3 Bucket Deployment**
 
 
 
-&#x20;**Project 1: Deploy an Amazon S3 Bucket**
+&#x20;**Project Overview**
 
 
 
-&#x20;**Overview**
+This project demonstrates automated AWS infrastructure provisioning using Infrastructure as Code (IaC), AWS CloudFormation, YAML, and the AWS CLI.
 
 
 
-This project demonstrates automated AWS infrastructure provisioning using AWS CloudFormation and Infrastructure as Code (IaC).
-
-
-
-&#x20;**Technologies Used**
+Technologies Used
 
 
 
@@ -26,57 +22,183 @@ This project demonstrates automated AWS infrastructure provisioning using AWS Cl
 
 \- YAML
 
-\- PowerShell
+\- Windows PowerShell
 
 \- Git and GitHub
 
 
 
-**Project Objectives**
+&#x20;**Project Objectives**
 
 
 
-\- Create a CloudFormation YAML template.
+\- Automate AWS infrastructure provisioning.
 
-\- Validate the infrastructure template.
+\- Create and validate CloudFormation templates.
 
-\- Deploy an Amazon S3 bucket using AWS CLI.
+\- Deploy and update an Amazon S3 bucket.
 
-\- Monitor CloudFormation stack events.
+\- Investigate and resolve infrastructure deployment failures.
 
-\- Verify resources through the AWS Management Console.
-
-\- Manage the infrastructure lifecycle through stack deletion.
+\- Manage CloudFormation resource ownership and replacement.
 
 
 
 **Architecture**
 
-YAML Template → AWS CLI → CloudFormation → Amazon S3
+
+
+Cloud Engineer → YAML Template → AWS CLI → AWS CloudFormation → Amazon S3
 
 
 
-**Skills Demonstrated**
+Final Deployment Configuration
+
+
+
+| Component | Configuration |
+
+|---|---|
+
+| CloudFormation Stack | s3-bucket-stack |
+
+| S3 Bucket | jotega-s3-bucket-yaml |
+
+| AWS Region | us-east-2 (Ohio) |
+
+| Resource Type | AWS::S3::Bucket |
+
+| Final Stack Status | UPDATE\_COMPLETE |
+
+
+
+&#x20;**Troubleshooting and Root Cause Analysis**
+
+
+
+&#x20;Challenge 1: S3 Bucket Naming Conflict
+
+
+
+The initial deployment failed with a ROLLBACK\_COMPLETE status due to an existing S3 bucket with the same name.
+
+
+
+**Resolution**:
+
+
+
+\- Investigated CloudFormation deployment events.
+
+\- Identified NAME\_CONFLICT\_VALIDATION as the root cause.
+
+\- Deleted the failed stack.
+
+\- Implemented dynamic bucket naming using the !Sub intrinsic function and AWS pseudo parameters.
+
+\- Successfully redeployed the infrastructure.
+
+
+
+**Challenge 2: CloudFormation Resource Ownership Conflict**
+
+
+
+An attempt to replace the dynamically named bucket with the preferred bucket name resulted in UPDATE\_ROLLBACK\_COMPLETE.
+
+
+
+The investigation revealed that the original bucket remained associated with an older CloudFormation stack, despite having been manually deleted.
+
+
+
+**Resolution**:
+
+
+
+\- Analyzed CloudFormation stack events.
+
+\- Identified the conflicting CloudFormation stack.
+
+\- Inspected the old stack resources.
+
+\- Deleted the obsolete stack.
+
+\- Updated the active CloudFormation stack.
+
+\- Successfully replaced the S3 bucket.
+
+
+
+**Final Results**
+
+
+
+\- CloudFormation template validation: Successful
+
+\- Infrastructure deployment: Successful
+
+\- Bucket naming conflict: Resolved
+
+\- Resource ownership conflict: Resolved
+
+\- Resource replacement: Successful
+
+\- Final stack status: UPDATE\_COMPLETE
+
+\- S3 bucket creation: Verified using AWS CLI
+
+
+
+&#x20;**Skills Demonstrated**
+
+
 
 \- Infrastructure as Code (IaC)
 
-\- Automated infrastructure provisioning
+\- Cloud infrastructure automation
 
-\- CloudFormation stack management
+\- AWS resource provisioning
 
-\- Cloud infrastructure troubleshooting
+\- CloudFormation stack lifecycle management
 
-\- AWS resource lifecycle management
+\- YAML template development
+
+\- Root cause analysis
+
+\- Infrastructure troubleshooting
+
+\- Dynamic resource naming
+
+\- Infrastructure drift awareness
+
+\- Resource replacement and dependency management
 
 
 
-**AWS Region**
+**Key Lessons Learned**
 
-US East (Ohio) — us-east-2
+
+
+\- Amazon S3 bucket names must be globally unique within an AWS partition.
+
+\- CloudFormation-managed resources should be managed through their associated stacks.
+
+\- Manually deleting managed resources can introduce infrastructure drift.
+
+\- CloudFormation events provide valuable information for troubleshooting deployment failures.
+
+\- Changing an S3 bucket name through CloudFormation requires resource replacement.
 
 
 
 &#x20;**Author**
 
+
+
 Julius Otega
+
+
+
+Cloud Engineering | Cybersecurity | DevSecOps
 

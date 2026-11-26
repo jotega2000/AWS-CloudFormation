@@ -1,0 +1,16 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: 'CloudFormation template to deploy an AWS VPC'
+
+Resources:
+  MyVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: '10.0.0.0/16'
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: jotega-cloudformation-vpc
+
